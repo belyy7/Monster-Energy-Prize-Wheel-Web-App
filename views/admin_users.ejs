@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Registered Users</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="dashboard-header">
+      <h1>Registered Users</h1>
+      <a href="/admin/logout" class="logout-btn">Logout</a>
+    </header>
+
+    <div class="dashboard-search">
+      <input type="text" id="searchInput" placeholder="Search users...">
+    </div>
+
+    <div class="dashboard-table-wrapper">
+      <table class="dashboard-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>National ID</th>
+            <th>Address</th>
+            <th>Picture</th>
+            <th>Prize</th>
+            <th>Registered On</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(user => { %>
+          <tr>
+            <td><%= user.id %></td>
+            <td><%= user.name %></td>
+            <td><%= user.phone %></td>
+            <td><%= user.ssn %></td>
+            <td><%= user.address %></td>
+            <td>
+              <a href="/uploads/<%= user.picture %>" target="_blank">
+                <img src="/uploads/<%= user.picture %>" alt="User picture">
+              </a>
+            </td>
+            <td><%= user.prize || 'Not yet' %></td>
+            <td><%= new Date(user.registration_date).toLocaleString('en-GB', { timeZone: 'Africa/Cairo', hour12: true }) %></td>
+            <td>
+              <form action="/admin/delete-user/<%= user.id %>" method="POST" style="display:inline;">
+                <input
+                  type="password"
+                  name="confirm_password"
+                  placeholder="Confirm"
+                  required
+                  style="width:70px; margin-right:8px; padding:6px; border-radius:4px; border:1px solid #2a2a2a; background:#121212; color:#e0e0e0;"
+                >
+                <button type="submit" class="action-btn">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const filter = this.value.toLowerCase();
+      document.querySelectorAll('.dashboard-table tbody tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(filter) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

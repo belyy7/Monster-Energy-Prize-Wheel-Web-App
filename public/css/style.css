@@ -1,0 +1,284 @@
+
+:root {
+  --bg: #121212;
+  --card-bg: #1e1e1e;
+  --header-bg: #1a1a1a;
+  --accent: #00ffcc;
+  --text: #e0e0e0;
+  --text-light: #aaaaaa;
+  --border: #2a2a2a;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body Styling */
+body {
+  position: relative;
+  background: url('/img/background.png') center center / cover no-repeat fixed;
+  background-size: cover;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Logo Overlay */
+body::before {
+  content: '';
+  position: absolute;
+  top: -45px; /* moved further up */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px; /* bigger width */
+  height: 180px; /* bigger height */
+  background: url('/img/Logo.png') center center / contain no-repeat;
+  z-index: 2;
+}
+
+/* Default Container */
+.container {
+  width: 95%;
+  max-width: 520px;
+  background-color: rgba(0, 0, 0, 0.82);
+  padding: 20px 15px;
+  border-radius: 14px;
+  box-shadow: 0 0 14px #00ff00;
+  box-sizing: border-box;
+  margin: 10px 0;
+}
+
+/* Headers */
+h1 {
+  text-align: center;
+  color: #00ff00;
+  margin-bottom: 15px;
+}
+
+/* Form Elements */
+form input,
+form button,
+form select,
+form textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: none;
+}
+
+form input[type="file"] {
+  background-color: #222;
+  color: #fff;
+}
+
+/* Buttons */
+.button {
+  background: linear-gradient(to bottom, #111 0%, #222 100%);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  text-align: center;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,255,0,0.4);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.button:hover {
+  background: linear-gradient(to bottom, #1a1a1a, #333);
+  box-shadow: 0 0 15px rgba(0,255,0,0.8);
+}
+.button:active {
+  transform: scale(0.98);
+}
+
+/* Terms Box */
+.terms-box {
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: #1a1a1a;
+  padding: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
+
+/* Labels */
+label {
+  margin: 6px 0;
+  display: inline-block;
+}
+
+/* Play Container */
+#play-container {
+  width: 300px;
+  margin: 30px auto 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Monster Can Icon */
+.can-img {
+  width: 150px;
+  margin-bottom: 15px;
+}
+
+/* Reels Layout */
+#reels {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.reel img {
+  width: 80px;
+  height: auto;
+}
+
+/* SPIN Button */
+.btn {
+  background: linear-gradient(to bottom, #111, #333);
+  border: 2px solid #0f0;
+  padding: 10px 30px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform .1s ease;
+}
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* Register Container */
+#register-container {
+  width: 300px;
+  margin: 0 auto -100px;
+  padding: 10px 10px;
+  box-sizing: border-box;
+}
+
+/* Dashboard Styles */
+.dashboard-container {
+  width: 100%;
+  max-width: 1200px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.dashboard-header {
+  background: var(--header-bg);
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dashboard-header h1 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.logout-btn {
+  background-color: var(--accent);
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.logout-btn:hover {
+  background-color: #00e6b8;
+}
+
+.dashboard-search {
+  padding: 20px 30px;
+}
+.dashboard-search input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.dashboard-table-wrapper {
+  padding: 0 30px 30px;
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+.dashboard-table th,
+.dashboard-table td {
+  padding: 14px 16px;
+  text-align: left;
+}
+.dashboard-table thead th {
+  background: var(--header-bg);
+  color: var(--text-light);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.dashboard-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+.dashboard-table tbody tr:hover {
+  background: rgba(0, 255, 204, 0.1);
+}
+.dashboard-table td img {
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+}
+
+.action-btn {
+  background-color: transparent;
+  border: 2px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.action-btn:hover {
+  background-color: #ff4d4d;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header h1 {
+    font-size: 1.4rem;
+  }
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: 10px;
+  }
+}

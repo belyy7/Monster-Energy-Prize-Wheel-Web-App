@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Update Prizes</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<div class="container"><h1>Prizes Dashboard</h1><a href="/admin/logout" style="color:red; font-weight:bold;">🔒Logout</a>
+<form action="/admin/update-prizes" method="POST"><table border="1" style="margin:20px auto;color:white;"><tr><th>ID</th><th>Name</th><th>Quantity</th></tr>
+<% prizes.forEach(prize=>{ %><tr><td><%=prize.id%></td><td><%=prize.name%></td><td>
+<input type="number" name="quantity_<%=prize.id%>" value="<%=prize.quantity%>" min="0" required>
+</td></tr><% }); %></table><button type="submit">Update Prizes</button></form></div></body></html>
